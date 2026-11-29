@@ -22,7 +22,8 @@
     "conformance": "node scripts/check-conformance.mjs",
     "oracle": "node scripts/oracle.mjs",
     "queries": "node scripts/gen-queries.mjs",
-    "queries:check": "node scripts/gen-queries.mjs --check && node scripts/check-queries.mjs"
+    "queries:check": "node scripts/gen-queries.mjs --check && node scripts/check-queries.mjs",
+    "parser:check": "node scripts/check-parser-pin.mjs"
   },
   "devDependencies": {
     "@gram-lang/parser": "file:vendor/gram-lang-parser-c8d120a2.tgz",
@@ -31,6 +32,7 @@
   "gram": {
     "repository": "https://git.gram-lang.org/gram-lang/gram.git",
     "ref": "c8d120a22aeef6ec38631037ebd44eb996361c6a",
+    "parserRelease": "1.6.0",
     "syntaxErrorCases": [
       "err-001",
       "err-009",
