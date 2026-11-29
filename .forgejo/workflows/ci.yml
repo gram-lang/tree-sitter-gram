@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly, so a vendored @gram-lang/parser is noticed once its release is out.
+  schedule:
+    - cron: "0 6 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -43,3 +46,6 @@ jobs:
 
       - name: Cutting oracle against @gram-lang/parser
         run: npm run oracle
+
+      - name: Vendored @gram-lang/parser not outliving its release
+        run: npm run parser:check
