@@ -9,6 +9,8 @@ A [tree-sitter](https://tree-sitter.github.io/) grammar for [Gram](https://gram-
 
 This is a surface grammar written for highlighting, folding, and outlines in editors. The reference grammar is `packages/parser/grammar.ohm` in the [Gram monorepo](https://git.gram-lang.org/gram-lang/gram): this grammar reads the same text the same way, including its tolerance. What is not an element is prose, never an error.
 
+`v0.1.x` reads Gram 1.5–1.6 syntax.
+
 ## Editor support
 
 Queries are shipped for **Neovim**, **Helix**, and **Zed** (via [`zed-gram`](https://git.gram-lang.org/gram-lang/zed-gram)). See the [editors guide](https://gram-lang.org/docs/reference/tooling/editors/) for setup instructions in each editor.

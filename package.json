@@ -26,13 +26,12 @@
     "parser:check": "node scripts/check-parser-pin.mjs"
   },
   "devDependencies": {
-    "@gram-lang/parser": "file:vendor/gram-lang-parser-c8d120a2.tgz",
+    "@gram-lang/parser": "1.6.0",
     "tree-sitter-cli": "0.26.11"
   },
   "gram": {
     "repository": "https://git.gram-lang.org/gram-lang/gram.git",
-    "ref": "c8d120a22aeef6ec38631037ebd44eb996361c6a",
-    "parserRelease": "1.6.0",
+    "ref": "ee04ef942b8113d0750462dd66375c28dd513e0f",
     "syntaxErrorCases": [
       "err-001",
       "err-009",
