@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-gram",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Gram grammar for tree-sitter: the declarative recipe DSL",
   "license": "MIT",
   "author": "abiwab",
@@ -26,12 +26,12 @@
     "parser:check": "node scripts/check-parser-pin.mjs"
   },
   "devDependencies": {
-    "@gram-lang/parser": "1.6.0",
+    "@gram-lang/parser": "1.7.0",
     "tree-sitter-cli": "0.26.11"
   },
   "gram": {
     "repository": "https://git.gram-lang.org/gram-lang/gram.git",
-    "ref": "ee04ef942b8113d0750462dd66375c28dd513e0f",
+    "ref": "v.1.7.0",
     "syntaxErrorCases": [
       "err-001",
       "err-009",
@@ -41,7 +41,8 @@
       "err-014",
       "err-015",
       "err-016",
-      "err-017"
+      "err-017",
+      "err-018"
     ]
   }
 }

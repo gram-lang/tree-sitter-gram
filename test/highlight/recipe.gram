@@ -64,3 +64,17 @@ Serve @cream{50 g}<@sauce /* to taste */ // later
 //                  ^ type
 //                        ^ comment
 //                                       ^ comment
+
+Freeze at ^freezer{-18°C} or ^{-20 - -18°C}.
+//        ^ keyword
+//         ^ type.builtin
+//                ^ punctuation.bracket
+//                 ^ number
+//                  ^ number
+//                    ^ keyword
+//                           ^ keyword
+//                            ^ punctuation.bracket
+//                             ^ number
+//                                 ^ operator
+//                                   ^ number
+//                                      ^ keyword

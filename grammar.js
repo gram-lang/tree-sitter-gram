@@ -23,9 +23,10 @@
 // content is a flat run of numbers, units, operators and ratio targets rather
 // than a typed quantity. The compiler reads the meaning; we only color it.
 const NUMBER = /\d+([.,]\d+)?(\/\d+)?|\d*[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/;
-const UNIT = /[^\s\d{}@&%+\-–\/×*:'"’′”″][^\s{}@&%+\-–\/×*:"”″]*/;
+const SIGNED_NUMBER = /[-−](\d+([.,]\d+)?(\/\d+)?|\d*[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/;
+const UNIT = /[^\s\d{}@&%+\-–−\/×*:'"’′”″][^\s{}@&%+\-–−\/×*:"”″]*/;
 const PRIME = /''|['"’′”″]/;
-const OPERATOR = /[+\-–\/%×*:]/;
+const OPERATOR = /[+\-–−\/%×*:]/;
 
 // A name inside a ratio target, `{1 / 100 g @&flour}`: up to `*` or `×`
 // (where a cycle multiplier will go) or a syntax character (ratioTargetName).
@@ -288,7 +289,7 @@ module.exports = grammar({
       seq(
         alias($._temperature_sigil, '^'),
         optional(field('name', alias($._temperature_name, $.name))),
-        field('amount', $.amount),
+        field('amount', alias($._temperature_amount, $.amount)),
         optional($.preparation),
       ),
 
@@ -326,12 +327,59 @@ module.exports = grammar({
         ')',
       ),
 
+    // Temperatures accept a minus sign (`-` or `−`) glued to the number, and
+    // ranges (`-20 - -18°C`, `-20--18°C`, `350-375°F`) where the first hyphen
+    // after a number is the range operator. A spaced sign (`- 18°C`) stays an
+    // operator followed by a number, and all other quantities stay unsigned.
+    _temperature_amount: ($) =>
+      seq(
+        '{',
+        optional(
+          choice(
+            seq(
+              choice(alias($._signed_number, $.number), $.number),
+              repeat($.number),
+              optional(
+                choice(
+                  seq(
+                    alias('-', $.operator),
+                    optional(
+                      choice(
+                        seq(
+                          choice(alias($._signed_number, $.number), $.number),
+                          repeat(choice($.number, $.unit, $.operator, $.target)),
+                        ),
+                        seq(
+                          choice($.unit, $.operator, $.target),
+                          repeat(choice($.number, $.unit, $.operator, $.target)),
+                        ),
+                      ),
+                    ),
+                  ),
+                  seq(
+                    choice($.unit, $.operator, $.target),
+                    repeat(choice($.number, $.unit, $.operator, $.target)),
+                  ),
+                ),
+              ),
+            ),
+            seq(
+              choice($.unit, $.operator, $.target),
+              repeat(choice($.number, $.unit, $.operator, $.target)),
+            ),
+          ),
+        ),
+        '}',
+      ),
+
     amount: ($) =>
       seq(
         '{',
         repeat(choice($.number, $.unit, $.operator, $.target)),
         '}',
       ),
+
+    _signed_number: (_) => SIGNED_NUMBER,
 
     number: (_) => NUMBER,
 

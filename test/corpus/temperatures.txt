@@ -53,3 +53,57 @@ Heat ^{180.
     (text)
     (text)
     (text)))
+
+========================================
+Negative temperatures and ranges
+========================================
+
+Freeze at ^{-18°C}, ^{−18°C}, ^{-20 - -18°C} or ^{-20--18°C}.
+
+---
+
+(document
+  (step
+    (text)
+    (temperature
+      (amount
+        (number)
+        (unit)))
+    (text)
+    (temperature
+      (amount
+        (number)
+        (unit)))
+    (text)
+    (temperature
+      (amount
+        (number)
+        (operator)
+        (number)
+        (unit)))
+    (text)
+    (temperature
+      (amount
+        (number)
+        (operator)
+        (number)
+        (unit)))
+    (text)))
+
+========================================
+Spaced minus sign is not glued to the number
+========================================
+
+Keep at ^{- 18°C}.
+
+---
+
+(document
+  (step
+    (text)
+    (temperature
+      (amount
+        (operator)
+        (number)
+        (unit)))
+    (text)))

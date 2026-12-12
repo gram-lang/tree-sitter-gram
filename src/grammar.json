@@ -1235,8 +1235,13 @@
           "type": "FIELD",
           "name": "amount",
           "content": {
-            "type": "SYMBOL",
-            "name": "amount"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_temperature_amount"
+            },
+            "named": true,
+            "value": "amount"
           }
         },
         {
@@ -1461,6 +1466,287 @@
         }
       ]
     },
+    "_temperature_amount": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "_signed_number"
+                          },
+                          "named": true,
+                          "value": "number"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "number"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "REPEAT",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "number"
+                      }
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "ALIAS",
+                                  "content": {
+                                    "type": "STRING",
+                                    "value": "-"
+                                  },
+                                  "named": true,
+                                  "value": "operator"
+                                },
+                                {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "CHOICE",
+                                      "members": [
+                                        {
+                                          "type": "SEQ",
+                                          "members": [
+                                            {
+                                              "type": "CHOICE",
+                                              "members": [
+                                                {
+                                                  "type": "ALIAS",
+                                                  "content": {
+                                                    "type": "SYMBOL",
+                                                    "name": "_signed_number"
+                                                  },
+                                                  "named": true,
+                                                  "value": "number"
+                                                },
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "number"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "REPEAT",
+                                              "content": {
+                                                "type": "CHOICE",
+                                                "members": [
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "number"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "unit"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "operator"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "target"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "SEQ",
+                                          "members": [
+                                            {
+                                              "type": "CHOICE",
+                                              "members": [
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "unit"
+                                                },
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "operator"
+                                                },
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "target"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "REPEAT",
+                                              "content": {
+                                                "type": "CHOICE",
+                                                "members": [
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "number"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "unit"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "operator"
+                                                  },
+                                                  {
+                                                    "type": "SYMBOL",
+                                                    "name": "target"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "BLANK"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "unit"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "operator"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "target"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "REPEAT",
+                                  "content": {
+                                    "type": "CHOICE",
+                                    "members": [
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "number"
+                                      },
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "unit"
+                                      },
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "operator"
+                                      },
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "target"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "unit"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "operator"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "target"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "REPEAT",
+                      "content": {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "number"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "unit"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "operator"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "target"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
     "amount": {
       "type": "SEQ",
       "members": [
@@ -1498,6 +1784,10 @@
         }
       ]
     },
+    "_signed_number": {
+      "type": "PATTERN",
+      "value": "[-−](\\d+([.,]\\d+)?(\\/\\d+)?|\\d*[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])"
+    },
     "number": {
       "type": "PATTERN",
       "value": "\\d+([.,]\\d+)?(\\/\\d+)?|\\d*[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]"
@@ -1507,7 +1797,7 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "[^\\s\\d{}@&%+\\-–\\/×*:'\"’′”″][^\\s{}@&%+\\-–\\/×*:\"”″]*"
+          "value": "[^\\s\\d{}@&%+\\-–−\\/×*:'\"’′”″][^\\s{}@&%+\\-–−\\/×*:\"”″]*"
         },
         {
           "type": "PATTERN",
@@ -1517,7 +1807,7 @@
     },
     "operator": {
       "type": "PATTERN",
-      "value": "[+\\-–\\/%×*:]"
+      "value": "[+\\-–−\\/%×*:]"
     },
     "target": {
       "type": "SEQ",
